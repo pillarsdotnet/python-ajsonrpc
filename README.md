@@ -1,11 +1,11 @@
 # python-ajsonrpc
 
-A backport of Ubuntu's own `python-ajsonrpc` to the older series, published to
+A `backport` of Ubuntu's own `python-ajsonrpc` to the older series, published to
 the
-[Forgejo Debian registry](https://forgejo.bobbalisa.org/pillarsdotnet/-/packages)
-for **noble** (24.04) and **resolute** (26.04).
+`Forgejo` [Debian registry](https://forgejo.bobbalisa.org/pillarsdotnet/-/packages)
+for `noble` (24.04) and `resolute` (26.04).
 
-`python-ajsonrpc` entered Ubuntu in **stonking** (26.10) and nothing older
+`python-ajsonrpc` entered Ubuntu in `stonking` (26.10) and nothing older
 carries it, while [`platformio`](https://forgejo.bobbalisa.org/pillarsdotnet/platformio)
 and [`pioarduino`](https://forgejo.bobbalisa.org/pillarsdotnet/pioarduino) need
 `python3-ajsonrpc` on every series for PIO Home. That gap is the only reason
@@ -14,12 +14,12 @@ this repository exists.
 ## What is in here, and what is not
 
 **Only the CI.** There is no `debian/` directory, no patches and no copy of
-the source: the delta against the archive is empty, because a backport that
-changes the source is not a backport. The source package comes from
-stonking's archive at build time, so a Debian or Ubuntu update to it is
+the source: the delta against the archive is empty, because a `backport` that
+changes the source is not a `backport`. The source package comes from
+`stonking`'s archive at build time, so a Debian or Ubuntu update to it is
 inherited without anyone editing this repository.
 
-```
+```text
 drops/<series>       # control lines to strip for a series, if one ever needs it
 .forgejo/
     workflows/registry.yml   # the matrix, and a weekly cron
@@ -29,7 +29,7 @@ drops/<series>       # control lines to strip for a series, if one ever needs it
 
 The build is:
 
-```
+```text
 apt-get source python-ajsonrpc   (deb-src for stonking)
   ->  strip any drops/<series> lines from debian/control
   ->  write a changelog entry
@@ -44,18 +44,18 @@ It produces `python3-ajsonrpc` and `python-ajsonrpc-doc`, both
 
 ## Versions
 
-```
+```text
 1.2.0-2~ppa1~ubuntu24.04.1      noble
 1.2.0-2~ppa1~ubuntu26.04.1      resolute
 ```
 
 `<source version>~ppa<N>~ubuntu<release>.1` sorts **below** the archive's own
 `1.2.0-2` on purpose: if noble or resolute ever gains the real package, the
-archive wins and this backport steps aside. It sorts in archive order across
+archive wins and this `backport` steps aside. It sorts in archive order across
 series, so a host upgrading noble to resolute still moves forward.
 
-Because the version embeds the source version, *already in the registry* is a
-complete answer to *is there anything to do*: the weekly cron run rebuilds
+Because the version embeds the source version, _already in the registry_ is a
+complete answer to _is there anything to do_: the weekly cron run rebuilds
 nothing until the archive moves. To force a rebuild of an unchanged source
 package — after a fix to `registry-upload`, say — raise `PPA_REVISION` in that
 script.
